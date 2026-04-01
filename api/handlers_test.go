@@ -29,19 +29,21 @@ func (m *memQueue) Enqueue(_ context.Context, j *job.Job) error {
 	m.jobs = append(m.jobs, j)
 	return nil
 }
-func (m *memQueue) Dequeue(_ context.Context, _ time.Duration) (*job.Job, error)     { return nil, nil }
-func (m *memQueue) Claim(_ context.Context) (*job.Job, error)                        { return nil, nil }
-func (m *memQueue) AckDone(_ context.Context, _ *job.Job) error                      { return nil }
-func (m *memQueue) ScheduleRetry(_ context.Context, _ *job.Job, _ time.Time) error   { return nil }
-func (m *memQueue) DueRetries(_ context.Context) ([]*job.Job, error)                 { return nil, nil }
-func (m *memQueue) MoveToDead(_ context.Context, _ *job.Job) error                   { return nil }
-func (m *memQueue) SetHeartbeat(_ context.Context, _ string, _ time.Duration) error  { return nil }
-func (m *memQueue) RegisterWorker(_ context.Context, _, _ string) error              { return nil }
-func (m *memQueue) DeregisterWorker(_ context.Context, _ string) error               { return nil }
-func (m *memQueue) ListWorkers(_ context.Context) (map[string]string, error)         { return nil, nil }
-func (m *memQueue) HeartbeatKey(id string) string                                    { return id }
-func (m *memQueue) EnqueuePriority(_ context.Context, j *job.Job) error              { return m.Enqueue(context.Background(), j) }
-func (m *memQueue) ClaimHighestPriority(_ context.Context) (*job.Job, error)         { return nil, nil }
+func (m *memQueue) Dequeue(_ context.Context, _ time.Duration) (*job.Job, error)    { return nil, nil }
+func (m *memQueue) Claim(_ context.Context) (*job.Job, error)                       { return nil, nil }
+func (m *memQueue) AckDone(_ context.Context, _ *job.Job) error                     { return nil }
+func (m *memQueue) ScheduleRetry(_ context.Context, _ *job.Job, _ time.Time) error  { return nil }
+func (m *memQueue) DueRetries(_ context.Context) ([]*job.Job, error)                { return nil, nil }
+func (m *memQueue) MoveToDead(_ context.Context, _ *job.Job) error                  { return nil }
+func (m *memQueue) SetHeartbeat(_ context.Context, _ string, _ time.Duration) error { return nil }
+func (m *memQueue) RegisterWorker(_ context.Context, _, _ string) error             { return nil }
+func (m *memQueue) DeregisterWorker(_ context.Context, _ string) error              { return nil }
+func (m *memQueue) ListWorkers(_ context.Context) (map[string]string, error)        { return nil, nil }
+func (m *memQueue) HeartbeatKey(id string) string                                   { return id }
+func (m *memQueue) EnqueuePriority(_ context.Context, j *job.Job) error {
+	return m.Enqueue(context.Background(), j)
+}
+func (m *memQueue) ClaimHighestPriority(_ context.Context) (*job.Job, error) { return nil, nil }
 func (m *memQueue) Depth(_ context.Context) (int64, error) {
 	m.mu.Lock()
 	defer m.mu.Unlock()

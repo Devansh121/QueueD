@@ -114,9 +114,11 @@ func (q *RedisQueue) ScheduleRetry(ctx context.Context, j *job.Job, retryAt time
 // removing them from the set atomically via ZRANGEBYSCORE + ZREM in a pipeline.
 func (q *RedisQueue) DueRetries(ctx context.Context) ([]*job.Job, error) {
 	now := float64(time.Now().Unix())
-	members, err := q.rdb.ZRangeByScore(ctx, KeyRetry, &redis.ZRangeBy{
-		Min: "-inf",
-		Max: fmt.Sprintf("%f", now),
+	members, err := q.rdb.ZRangeArgs(ctx, redis.ZRangeArgs{
+		Key:     KeyRetry,
+		Start:   "-inf",
+		Stop:    now,
+		ByScore: true,
 	}).Result()
 	if err != nil {
 		return nil, fmt.Errorf("zrangebyscore: %w", err)

@@ -63,10 +63,10 @@ func (m *mockQueue) MoveToDead(_ context.Context, j *job.Job) error {
 	return nil
 }
 func (m *mockQueue) SetHeartbeat(_ context.Context, _ string, _ time.Duration) error { return nil }
-func (m *mockQueue) RegisterWorker(_ context.Context, _, _ string) error              { return nil }
-func (m *mockQueue) DeregisterWorker(_ context.Context, _ string) error               { return nil }
-func (m *mockQueue) ListWorkers(_ context.Context) (map[string]string, error)         { return nil, nil }
-func (m *mockQueue) HeartbeatKey(workerID string) string                              { return workerID }
+func (m *mockQueue) RegisterWorker(_ context.Context, _, _ string) error             { return nil }
+func (m *mockQueue) DeregisterWorker(_ context.Context, _ string) error              { return nil }
+func (m *mockQueue) ListWorkers(_ context.Context) (map[string]string, error)        { return nil, nil }
+func (m *mockQueue) HeartbeatKey(workerID string) string                             { return workerID }
 func (m *mockQueue) EnqueuePriority(_ context.Context, j *job.Job) error {
 	return m.Enqueue(context.Background(), j)
 }

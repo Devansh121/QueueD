@@ -25,7 +25,7 @@ type Job struct {
 	Type        string          `json:"type"`
 	Payload     json.RawMessage `json:"payload"`
 	Status      Status          `json:"status"`
-	Priority    int             `json:"priority"`   // higher = more urgent (Phase 6)
+	Priority    int             `json:"priority"` // higher = more urgent (Phase 6)
 	Attempts    int             `json:"attempts"`
 	MaxRetries  int             `json:"max_retries"`
 	WorkerID    string          `json:"worker_id,omitempty"` // set at claim time (Phase 4)
