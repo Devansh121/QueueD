@@ -1,0 +1,16 @@
+# Binaries
+queued
+cmd/server/server
+cmd/worker/worker
+cmd/scheduler/scheduler
+cmd/chaos/chaos
+
+# Go build cache
+*.test
+*.out
+
+# Environment
+.env
+
+# macOS
+.DS_Store
